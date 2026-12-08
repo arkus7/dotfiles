@@ -179,3 +179,10 @@ if [ -f '/Users/arkus/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/arkus/goo
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/arkus/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/arkus/google-cloud-sdk/completion.zsh.inc'; fi
+
+## Bintu DB tunnel
+alias bintu-prod-tunnel-up="ssh -N -f bintu-prod-tunnel && echo 'bintu prod DB tunnel up: localhost:5433'"
+alias bintu-prod-tunnel-down="pkill -f 'bintu-prod-tunnel' && echo 'bintu prod DB tunnel closed'"
+
+alias bintu-staging-tunnel-up="ssh -N -f bintu-staging-tunnel && echo 'bintu staging DB tunnel up: localhost:5434'"
+alias bintu-staging-tunnel-down="pkill -f 'bintu-staging-tunnel' && echo 'bintu staging DB tunnel closed'"
