@@ -1,0 +1,9 @@
+#!/bin/zsh
+# USB mic missing (webcam etc.): usbaudiod gets stuck and ignores SIGTERM,
+# so force-kill it; launchd relaunches it and it re-detects USB audio devices.
+
+sudo killall -9 usbaudiod || exit
+sleep 3
+echo "USB audio inputs now:"
+system_profiler SPAudioDataType 2>/dev/null | grep -B8 'Transport: USB' | grep -E '^ {8}\S.*:$' \
+  || echo "  (none - replug the device)"

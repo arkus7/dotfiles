@@ -1,0 +1,15 @@
+#!/bin/zsh
+# Headset mic missing: WH-1000XM4 connected for playback only (no HFP).
+# Disconnect and reconnect it over Bluetooth, then show whether HFP came up.
+
+osascript -l JavaScript -e '
+  ObjC.import("IOBluetooth");
+  var d = $.IOBluetoothDevice.deviceWithAddressString("80-99-e7-64-30-e4");
+  if (d.isConnected) { d.closeConnection; for (var i = 0; i < 20 && d.isConnected; i++) delay(0.5); }
+  delay(2);
+  var r = d.openConnection($());
+  for (var i = 0; i < 20 && !d.isConnected; i++) delay(0.5);
+  d.nameOrAddress.js + (d.isConnected ? " reconnected" : " NOT connected (result " + r + ")")' || exit
+sleep 4
+system_profiler SPBluetoothDataType 2>/dev/null | grep -A8 'WH-1000XM4:' | grep 'Services:' \
+  | grep -q HFP && echo "mic link (HFP) is up" || echo "no mic link (HFP) - is the headset in a call on the phone?"
