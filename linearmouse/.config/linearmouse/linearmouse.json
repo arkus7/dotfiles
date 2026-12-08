@@ -1,41 +1,41 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.0",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.4",
   "schemes" : [
     {
-      "pointer" : {
-        "disableAcceleration" : true
-      },
       "buttons" : {
         "universalBackForward" : true
+      },
+      "if" : {
+        "device" : {
+          "category" : "mouse"
+        }
+      },
+      "pointer" : {
+        "disableAcceleration" : true
       },
       "scrolling" : {
         "reverse" : {
           "horizontal" : false,
           "vertical" : true
         }
-      },
-      "if" : {
-        "device" : {
-          "category" : "mouse"
-        }
       }
     },
     {
+      "buttons" : {
+        "universalBackForward" : true
+      },
       "if" : {
         "device" : {
-          "productName" : "G703 LIGHTSPEED Wireless Gaming Mouse w\/ HERO",
+          "category" : "mouse",
           "productID" : "0xc090",
-          "vendorID" : "0x46d",
+          "productName" : "G703 LIGHTSPEED Wireless Gaming Mouse w\/ HERO",
           "serialNumber" : "34F0F6FD",
-          "category" : "mouse"
+          "vendorID" : "0x46d"
         }
       },
       "pointer" : {
-        "disableAcceleration" : true,
-        "acceleration" : 0.9534
-      },
-      "buttons" : {
-        "universalBackForward" : true
+        "acceleration" : 0.9534,
+        "disableAcceleration" : true
       },
       "scrolling" : {
         "distance" : "auto",
@@ -48,9 +48,9 @@
     {
       "if" : {
         "device" : {
-          "productName" : "USB Receiver",
-          "productID" : "0xc539",
           "category" : "mouse",
+          "productID" : "0xc539",
+          "productName" : "USB Receiver",
           "vendorID" : "0x46d"
         }
       },
@@ -59,55 +59,55 @@
       }
     },
     {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xc52b",
+          "productName" : "USB Receiver",
+          "vendorID" : "0x46d"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 1.0074,
+        "disableAcceleration" : false,
+        "speed" : 0.1017
+      },
       "scrolling" : {
-        "speed" : {
-          "vertical" : 0
-        },
         "acceleration" : {
           "vertical" : 1.09
         },
         "distance" : {
           "vertical" : "auto"
+        },
+        "speed" : {
+          "vertical" : 0
         }
-      },
-      "if" : {
-        "device" : {
-          "productID" : "0xc52b",
-          "productName" : "USB Receiver",
-          "vendorID" : "0x46d",
-          "category" : "mouse"
-        }
-      },
-      "pointer" : {
-        "speed" : 0.1017,
-        "acceleration" : 1.0074,
-        "disableAcceleration" : false
       }
     },
     {
       "if" : {
         "device" : {
+          "category" : "mouse",
           "productID" : "0x1832",
           "productName" : "Charybdis Nano (3x5) Splinky",
-          "vendorID" : "0xa8f8",
-          "category" : "mouse"
+          "vendorID" : "0xa8f8"
         }
       },
       "pointer" : {
-        "speed" : 0.0995,
         "acceleration" : 1,
-        "disableAcceleration" : false
+        "disableAcceleration" : false,
+        "speed" : 0.0995
       },
       "scrolling" : {
-        "speed" : {
-          "vertical" : 0
-        },
-        "reverse" : true,
         "acceleration" : {
           "vertical" : 0.65
         },
         "distance" : {
           "vertical" : "auto"
+        },
+        "reverse" : true,
+        "speed" : {
+          "vertical" : 0
         }
       }
     },
@@ -115,29 +115,43 @@
       "if" : {
         "device" : {
           "category" : "trackpad",
-          "productName" : "Apple Internal Keyboard \/ Trackpad",
           "productID" : "0x0",
+          "productName" : "Apple Internal Keyboard \/ Trackpad",
           "vendorID" : "0x0"
         }
       },
       "pointer" : {
-        "speed" : 0.069,
-        "acceleration" : 0.6796
+        "acceleration" : 0.6796,
+        "speed" : 0.069
       }
     },
     {
       "if" : {
         "device" : {
-          "vendorID" : "0x3a30",
           "category" : "mouse",
           "productID" : "0xd281",
-          "productName" : "SterlingKey™ Charybdis Nano"
+          "productName" : "SterlingKey™ Charybdis Nano",
+          "vendorID" : "0x3a30"
         }
       },
       "pointer" : {
-        "speed" : 0.2385,
+        "acceleration" : 0,
         "disableAcceleration" : false,
-        "acceleration" : 0
+        "speed" : 0.2385
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xc54f",
+          "productName" : "USB Receiver",
+          "serialNumber" : "C369E6FA4DCE6893",
+          "vendorID" : "0x46d"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 1.25
       }
     }
   ]
